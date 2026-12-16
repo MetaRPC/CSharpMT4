@@ -46,6 +46,8 @@ dotnet add package MetaRPC.MT4
 
 ## 🏃 How to Run Examples
 
+**Porting an MT4 order table?** The [offline migration notebook in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration) compares six REST response pairs. Start with `/OpenedOrders`. MT4 uses one order list, while MT5 separates pending orders and positions. The notebook runs on sample data without SDK credentials.
+
 Clone the repository and run the examples out-of-the-box:
 
 ```bash
