@@ -3,7 +3,7 @@
 [![NuGet](https://img.shields.io/nuget/v/MetaRPC.MT4.svg)](https://www.nuget.org/packages/MetaRPC.MT4)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Docs](https://img.shields.io/badge/docs-CSharpMT4-0083ff.svg)](https://metarpc.github.io/CSharpMT4/)
-[![Cloud](https://img.shields.io/badge/VPS-Not_Required-success.svg)](https://mrpc.pro)
+[![Cloud](https://img.shields.io/badge/VPS-Not_Required-success.svg)](https://mrpc.pro/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_home&utm_content=csharpmt4_en)
 [![Platform](https://img.shields.io/badge/.NET-8.0%20|%209.0%20|%2010.0-purple.svg)](https://dotnet.microsoft.com/)
 
 > **C# / .NET client for the MetaRPC MetaTrader 4 gRPC API.**
@@ -28,7 +28,7 @@ In VS Code, use the [read-only C# snippet](https://github.com/MetaRPC/MetaRPC/tr
 
 ## ⚡ Why MetaRPC CSharpMT4?
 
-- **Hosted terminal**: Run your C# / .NET application separately from the managed MT4 terminal. Check the [service pricing](https://mrpc.pro/#pricing) and [terminal-cost calculator](https://mrpc.pro/tools/terminal-cost?lang=en) before connecting.
+- **Hosted terminal**: Run your C# / .NET application separately from the managed MT4 terminal. Check the [service pricing](https://mrpc.pro/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_pricing&utm_content=csharpmt4_en#pricing) and [terminal-cost calculator](https://mrpc.pro/tools/terminal-cost?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_cost&utm_content=csharpmt4_en) before connecting.
 - **gRPC transport**: Read data and send requests through the hosted gateway. End-to-end timing depends on the network, broker and operation; measure it with your own demo account.
 - **Broker compatibility**: Verify the exact server name, account type and permitted operations with a disposable demo account. Availability can differ between brokers and their accounts.
 - **Automatic Session Management**: Session GUID (`id`) is generated automatically by the server upon connection and attached to all subsequent requests.
@@ -106,7 +106,7 @@ class Program
 
 ## 🔑 Getting Your API Key & Free Trial
 
-1. **Sign Up**: Create your free account at [https://mrpc.pro/signup](https://mrpc.pro/signup).
+1. **Sign Up**: Create your free account at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_signup&utm_content=csharpmt4_en).
 2. **Copy API Key**: Open your portal dashboard at [https://mrpc.pro/my](https://mrpc.pro/my) and grab your personal API token.
 3. **Connect**: Pass your key in code or set the `MRPC_API_KEY` environment variable:
    ```bash
@@ -122,7 +122,7 @@ class Program
 | **MT4 Production gRPC** | `mt4.mrpc.pro` | `443` | TLS / gRPC | High-throughput trading & streaming |
 | **Interactive API UI (Swagger)** | [https://mt4.mrpc.pro/apiui](https://mt4.mrpc.pro/apiui) | `443` | HTTPS / REST | Interactive REST endpoints & testing |
 | **Portal Dashboard** | [https://mrpc.pro/my](https://mrpc.pro/my) | `443` | HTTPS | Manage terminals, copiers & keys |
-| **Account Registration** | [https://mrpc.pro/signup](https://mrpc.pro/signup) | `443` | HTTPS | Create an account; hosted usage has separate service charges |
+| **Account Registration** | [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_signup&utm_content=csharpmt4_en) | `443` | HTTPS | Create an account; hosted usage has separate service charges |
 
 ---
 
@@ -149,4 +149,4 @@ MetaRPC provides APIs and software infrastructure. It does not hold or manage cu
 ## 📄 License
 
 This SDK is open-sourced under the [MIT License](LICENSE).  
-Cloud infrastructure and API services are operated by [MetaRPC](https://mrpc.pro).
+Cloud infrastructure and API services are operated by [MetaRPC](https://mrpc.pro/?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_home&utm_content=csharpmt4_en).
