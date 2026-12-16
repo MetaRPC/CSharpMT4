@@ -9,6 +9,17 @@
 > **C# / .NET client for the MetaRPC MetaTrader 4 gRPC API.**
 > Read account data, stream prices and send trading requests from your application on Windows, macOS or Linux. MetaRPC runs the remote MT4 terminal on Windows; broker access, account permissions and service availability still apply.
 
+## Read your first MT4 account summary
+
+[Run ten C# checks without credentials](https://github.com/MetaRPC/MetaRPC/tree/main/dotnet) with real protobuf types and synthetic replies. See how a missing connection flag differs from an offline terminal.
+
+[Install the MT4 C# SDK](https://mrpc.pro/sdks/csharp?lang=en&utm_source=github&utm_medium=referral&utm_campaign=dotnet_summary&utm_content=readme_mt4_en&platform=mt4#mt4) · [Build a connected demo](docs/All_Guides/Your_First_Project.md)
+
+Already connected? [Read balance, equity and free margin](examples/LowLevel/1_LowLevel.cs) with `AccountSummaryAsync` or [browse the MT4 examples](examples/).
+
+<details>
+<summary>REST previews, migration, VS Code and sample quotes</summary>
+
 **Connect to MT4.** [Find the C# MT4 install command and docs](https://mrpc.pro/sdks/csharp?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=csharpmt4_en&platform=mt4#mt4). [Preview the C# REST request in LiveCodes](https://livecodes.io/?mode=result&config=https://raw.githubusercontent.com/MetaRPC/MetaRPC/0243b5b48ba2d9336d17efe451fc492f5b6d1d2a/request-lab/livecodes.json&htmlAttrs=data-lab%3D%22mt4--csharp%22) without a key. To check a [connected MT4 demo terminal](https://mrpc.pro/tutorials/console/mt4-workflow?lang=en&utm_source=github&utm_medium=referral&utm_campaign=mt4_first_read&utm_content=csharpmt4_en), run the copied example privately. Keep keys out of the browser editor. [Compare broker server latency](https://mrpc.pro/broker-ping?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_quickstarts&utm_content=csharpmt4_en) from Germany and Singapore.
 
 **Migrating a REST quote reader?** [Compare the MT4 and MT5 paths with C#](https://github.com/MetaRPC/MetaRPC/tree/main/api-clients#compare-rest-paths-in-c). The example reads public OpenAPI documents without credentials. It runs separately from this gRPC SDK.
@@ -16,6 +27,8 @@
 In VS Code, use the [read-only C# snippet](https://github.com/MetaRPC/MetaRPC/tree/main/editor) `mrpc-mt4` to check a connected demo terminal. It prints only the HTTP status.
 
 [Check five sample quotes in C#](https://godbolt.org/clientstate/eyJzZXNzaW9ucyI6W3siaWQiOjEsImxhbmd1YWdlIjoiY3NoYXJwIiwic291cmNlIjoiLy8gTWV0YVJQQyB8IFN5bnRoZXRpYyBxdW90ZXMgaW4gaW50ZWdlciBwb2ludHMsIHRpbWVzIGluIG1zLiBObyBhY2NvdW50IG5lZWRlZC5cbnVzaW5nIFN5c3RlbTtcblxuY2xhc3MgUXVvdGVcbntcbiAgICBzdGF0aWMgc3RyaW5nIENoZWNrKGludCBiaWQsIGludCBhc2ssIGxvbmcgYWdlTXMpXG4gICAge1xuICAgICAgICBpZiAoYWdlTXMgPCAwKSByZXR1cm4gXCJmdXR1cmVcIjtcbiAgICAgICAgaWYgKGFnZU1zID4gMjAwMCkgcmV0dXJuIFwic3RhbGVcIjtcbiAgICAgICAgaWYgKGFzayA8IGJpZCkgcmV0dXJuIFwiY3Jvc3NlZFwiO1xuICAgICAgICByZXR1cm4gJFwic3ByZWFkPXthc2sgLSBiaWR9XCI7XG4gICAgfVxuXG4gICAgc3RhdGljIHZvaWQgTWFpbigpXG4gICAge1xuICAgICAgICBmb3JlYWNoICh2YXIgKGJpZCwgYXNrLCB0aW1lKSBpbiBuZXdbXSB7XG4gICAgICAgICAgICAoMTA4NDIwLDEwODQzMiw5ODAwKSwgKDEwODQyMCwxMDg0MzIsNzk5OSksXG4gICAgICAgICAgICAoMTA4NDMyLDEwODQyMCw5OTAwKSwgKDEwODQyMCwxMDg0MzIsMTAwMDEpLFxuICAgICAgICAgICAgKDEwODQyMCwxMDg0MjAsODAwMClcbiAgICAgICAgfSlcbiAgICAgICAgICAgIENvbnNvbGUuV3JpdGVMaW5lKENoZWNrKGJpZCwgYXNrLCAxMDAwMEwgLSB0aW1lKSk7XG4gICAgfVxufVxuIiwiZXhlY3V0b3JzIjpbeyJjb21waWxlciI6eyJpZCI6ImRvdG5ldDEwMGNzaGFycGNvcmVjbHIiLCJsaWJzIjpbXSwib3B0aW9ucyI6IiJ9LCJzdGRpbiI6IiIsImFyZ3VtZW50cyI6IiJ9XX1dfQ==) in Compiler Explorer. Try changing the age of an MT4 quote. Use synthetic data only. [Local code and 16 language guides](https://github.com/MetaRPC/MetaRPC/tree/main/quote-check). [Check a live MT4 tick with ReadTicks](docs/MT4Sugar/7.%20Streams_Helpers/ReadTicks.md).
+
+</details>
 
 <details>
 <summary>MT4 SDK setup and demo videos in 16 languages</summary>
@@ -54,9 +67,69 @@ In VS Code, use the [read-only C# snippet](https://github.com/MetaRPC/MetaRPC/tr
 
 ## 📦 Installation
 
-```bash
-dotnet add package MetaRPC.MT4
+For the NuGet quick start below, create a new project with the .NET SDK in a clean directory.
+
+```sh
+dotnet new console -o Mt4Summary
+cd Mt4Summary
+dotnet add package MetaRPC.MT4 --version 1.0.2666
 ```
+
+---
+
+## 🚀 Quick Start
+
+The published `MetaRPC.MT4` package at version `1.0.2666` exposes `MT4Account` in `mt4_term_api`. The examples built from the local `package/` project use `MetaRPC.CSharpMT4` instead. Keep the import that matches your dependency.
+
+Use a separate demo account. This example connects to the hosted service, reads one summary and disconnects. It sends no orders. Hosted terminals may incur charges.
+
+Set these variables in the process environment through your IDE or secret manager. Keep secrets out of source control and shell history.
+
+| Variable | Value |
+| --- | --- |
+| `MRPC_API_KEY` | Your MetaRPC API key |
+| `MT4_DEMO_LOGIN` | Numeric broker demo account number |
+| `MT4_DEMO_PASSWORD` | Password for that demo account |
+| `MT4_DEMO_SERVER` | Exact broker server name |
+| `MT4_DEMO_SYMBOL` | An available symbol with the broker’s exact suffix, if any |
+
+Replace the contents of `Program.cs` in `Mt4Summary` with this code.
+
+```csharp
+using System;
+using mt4_term_api;
+
+static string Required(string name) =>
+    Environment.GetEnvironmentVariable(name) is string s && !string.IsNullOrWhiteSpace(s)
+        ? s : throw new InvalidOperationException($"Missing {name}");
+
+var key = Required("MRPC_API_KEY");
+var login = ulong.Parse(Required("MT4_DEMO_LOGIN"));
+var password = Required("MT4_DEMO_PASSWORD");
+var server = Required("MT4_DEMO_SERVER");
+var symbol = Required("MT4_DEMO_SYMBOL");
+var account = new MT4Account(login, password, "https://mt4.mrpc.pro:443", key);
+
+await account.ConnectByServerNameAsync(server, baseChartSymbol: symbol, timeoutSeconds: 30);
+try
+{
+    var data = await account.AccountSummaryAsync();
+    if (data is null) throw new InvalidOperationException("Missing account summary");
+    Console.WriteLine($"Balance {data.AccountBalance:F2} {data.AccountCurrency}");
+    Console.WriteLine($"Equity {data.AccountEquity:F2} {data.AccountCurrency}");
+    Console.WriteLine($"Free margin {data.AccountMarginFree:F2} {data.AccountCurrency}");
+}
+finally
+{
+    await account.DisconnectAsync();
+}
+```
+
+```sh
+dotnet run
+```
+
+Expect three lines showing balance, equity and free margin in the account currency. If a variable is missing, the program stops before connecting. For a connection error, check the exact broker server name and symbol. If the result is uncertain, check the terminal status in [your dashboard](https://mrpc.pro/my) before retrying.
 
 ---
 
@@ -64,70 +137,23 @@ dotnet add package MetaRPC.MT4
 
 **Porting an MT4 order table?** The [offline migration notebook in 16 languages](https://github.com/MetaRPC/MetaRPC/tree/main/migration) compares six REST response pairs. Start with `/OpenedOrders`. MT4 uses one order list, while MT5 separates pending orders and positions. The notebook runs on sample data without SDK credentials.
 
-Clone the repository and run the examples out-of-the-box:
+Start in a different directory from the NuGet project. The cloned examples use the repository source and target .NET 8. Review the demo configuration first. Set `MRPC_API_KEY` privately in your environment. Use the explicit selector below for the information example. Other examples can place orders.
 
-```bash
+```sh
 git clone https://github.com/MetaRPC/CSharpMT4.git
 cd CSharpMT4
-dotnet restore
-
-# 1. Run with default TRIAL key:
-dotnet run
-
-# 2. Or pass your MetaRPC API key directly as an argument:
-dotnet run your_api_key_here
-
-# 3. Or use the MRPC_API_KEY environment variable:
-export MRPC_API_KEY="your_api_key_here"        # Windows CMD: set MRPC_API_KEY=your_api_key_here
-dotnet run                                     # Windows PowerShell: $env:MRPC_API_KEY="your_api_key_here"
+dotnet run --project MetaRPC.CSharpMT4.csproj -- --example=1
 ```
+
+When standard input is redirected, running this MT4 demo without a selector starts the whole suite. Keep `--example=1` in scripts.
 
 ---
 
-## 🚀 Quick Start
-
-```csharp
-using System;
-using System.Threading.Tasks;
-using MetaRPC.CSharpMT4;
-
-class Program
-{
-    static async Task Main(string[] args)
-    {
-        // 1. Initialize account credentials
-        // Sign up at https://mrpc.pro/signup to get your free API key
-        var account = new MT4Account(
-            user: 12345678,                          // MT4 Login
-            password: "your_mt4_password",            // MT4 Password
-            grpcServer: "https://mt4.mrpc.pro:443",   // Cloud gRPC Endpoint
-            apiKey: "your_mrpc_api_key"               // From https://mrpc.pro/my
-        );
-
-        // 2. Connect by broker server name
-        Console.WriteLine("Connecting to MetaTrader 4 Cloud...");
-        await account.ConnectByServerNameAsync("MetaQuotes-Demo", baseChartSymbol: "EURUSD", timeoutSeconds: 30);
-        Console.WriteLine("Connected successfully!");
-
-        // 3. Get real-time account summary
-        var summary = await account.AccountSummaryAsync();
-        Console.WriteLine($"Balance: ${summary.AccountBalance:N2}");
-        Console.WriteLine($"Equity:  ${summary.AccountEquity:N2}");
-        Console.WriteLine($"Free Margin: ${summary.AccountMarginFree:N2}");
-    }
-}
-```
-
----
-
-## 🔑 Getting Your API Key & Free Trial
+## 🔑 Getting Your API Key
 
 1. **Sign Up**: Create your free account at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_readme_signup&utm_content=csharpmt4_en).
 2. **Copy API Key**: Open your portal dashboard at [https://mrpc.pro/my](https://mrpc.pro/my) and grab your personal API token.
-3. **Connect**: Pass your key in code or set the `MRPC_API_KEY` environment variable:
-   ```bash
-   export MRPC_API_KEY="your_api_token_here"
-   ```
+3. Store the key as `MRPC_API_KEY` using your IDE’s private environment settings or a secret manager.
 
 ---
 

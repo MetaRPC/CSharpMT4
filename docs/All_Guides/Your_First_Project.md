@@ -1,8 +1,6 @@
-# Your First Project in 10 Minutes (C#)
+# Read a MetaTrader 4 account summary in C#
 
-> **Hands-on Quick Start** - Create a working trading project with MetaTrader 4 and CSharpMT4 from scratch.
-
----
+[Try the local example without credentials](https://github.com/MetaRPC/MetaRPC/tree/main/dotnet) or use this guide to read a connected MT4 demo account from a new console project.
 
 ## Step 0: Obtain Your API Key
 
@@ -14,54 +12,73 @@ To connect to MetaRPC endpoints (`mt4.mrpc.pro:443`), obtain your API key:
 
 ---
 
-## Step 1: Create Your Project
+## Step 1 · Create the project
 
-Create a new directory for your trading bot:
+Run these commands from a new directory with the .NET SDK installed.
 
-```bash
-mkdir my_csharpmt4_bot
-cd my_csharpmt4_bot
+```sh
+dotnet new console -o Mt4Summary
+cd Mt4Summary
+dotnet add package MetaRPC.MT4 --version 1.0.2666
 ```
 
-Install the package:
+## Step 2 · Configure the demo account
 
-```bash
-dotnet add package MetaRPC.MT4
-```
+The published `MetaRPC.MT4` package at version `1.0.2666` exposes `MT4Account` in `mt4_term_api`. The examples built from the local `package/` project use `MetaRPC.CSharpMT4` instead. Keep the import that matches your dependency.
 
----
+Use a separate demo account. This example connects to the hosted service, reads one summary and disconnects. It sends no orders. Hosted terminals may incur charges.
 
-## Step 2: Write Your Trading Code
+Set these variables in the process environment through your IDE or secret manager. Keep secrets out of source control and shell history.
 
-Create your main application file and paste the following snippet:
+| Variable | Value |
+| --- | --- |
+| `MRPC_API_KEY` | Your MetaRPC API key |
+| `MT4_DEMO_LOGIN` | Numeric broker demo account number |
+| `MT4_DEMO_PASSWORD` | Password for that demo account |
+| `MT4_DEMO_SERVER` | Exact broker server name |
+| `MT4_DEMO_SYMBOL` | An available symbol with the broker’s exact suffix, if any |
+
+Replace the contents of `Program.cs` in `Mt4Summary` with this code.
 
 ```csharp
+using System;
 using mt4_term_api;
-using MetaRPC.MT4;
 
-// Session ID generation on Connect and authentication are handled automatically.
-var account = new MT4Account(user, password, grpcServer, apiKey);
-await account.ConnectByServerNameAsync(serverName, "EURUSD");   // 3rd arg is a bool (waitForTerminalIsAlive), not a timeout
-var summary = await account.AccountSummaryAsync();
-Console.WriteLine($"Balance: {summary.AccountBalance}, Equity: {summary.AccountEquity}");
+static string Required(string name) =>
+    Environment.GetEnvironmentVariable(name) is string s && !string.IsNullOrWhiteSpace(s)
+        ? s : throw new InvalidOperationException($"Missing {name}");
+
+var key = Required("MRPC_API_KEY");
+var login = ulong.Parse(Required("MT4_DEMO_LOGIN"));
+var password = Required("MT4_DEMO_PASSWORD");
+var server = Required("MT4_DEMO_SERVER");
+var symbol = Required("MT4_DEMO_SYMBOL");
+var account = new MT4Account(login, password, "https://mt4.mrpc.pro:443", key);
+
+await account.ConnectByServerNameAsync(server, baseChartSymbol: symbol, timeoutSeconds: 30);
+try
+{
+    var data = await account.AccountSummaryAsync();
+    if (data is null) throw new InvalidOperationException("Missing account summary");
+    Console.WriteLine($"Balance {data.AccountBalance:F2} {data.AccountCurrency}");
+    Console.WriteLine($"Equity {data.AccountEquity:F2} {data.AccountCurrency}");
+    Console.WriteLine($"Free margin {data.AccountMarginFree:F2} {data.AccountCurrency}");
+}
+finally
+{
+    await account.DisconnectAsync();
+}
 ```
 
----
+## Step 3 · Run the program
 
-## Step 3: Run the Program
-
-Run your application:
-
-```bash
-# Verify connection output
-# Balance: 10000.00, Equity: 10000.00
+```sh
+dotnet run
 ```
 
----
+Expect three lines showing balance, equity and free margin in the account currency. If a variable is missing, the program stops before connecting. For a connection error, check the exact broker server name and symbol. If the result is uncertain, check the terminal status in [your dashboard](https://mrpc.pro/my) before retrying.
 
-## 🚀 Next Steps
-
-Congratulations! You have successfully established a direct gRPC connection to MetaTrader 4. Next:
+## Next steps
 
 - Explore **[gRPC Streaming](GRPC_STREAM_MANAGEMENT.md)** to listen to live ticks.
 - Check the **[API Reference](../API_Reference/MT4Account.md)** for all 40+ available terminal methods.
