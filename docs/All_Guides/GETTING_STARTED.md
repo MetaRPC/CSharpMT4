@@ -34,7 +34,7 @@ This pulls the **published NuGet package** `MetaRPC.MT4` from nuget.org — the 
 
 Connecting to MetaRPC production endpoints (`mt4.mrpc.pro:443`) requires an API key:
 
-1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup).
+1. **Sign Up**: Create an account for free at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_docs_signup&utm_content=csharpmt4_en).
 2. **Generate API Key**: In your MetaRPC Portal dashboard at [https://mrpc.pro/my](https://mrpc.pro/my), go to **API Keys** to generate and copy your personal API token.
 3. **Configure Connection**: Pass your API key / token along with the server address (`mt4.mrpc.pro:443`) in your connection settings.
 
@@ -159,7 +159,7 @@ You normally call `MT4Account` / `MT4Service` / `MT4Sugar`. You **can** drop dow
 
 MetaRPC endpoints require authentication and session management:
 
-1. **`APIKey`**: Your personal authentication token from [https://mrpc.pro/my](https://mrpc.pro/my) (obtained by registering at [https://mrpc.pro/signup](https://mrpc.pro/signup)). Sent in the `APIKey` header.
+1. **`APIKey`**: Your personal authentication token from [https://mrpc.pro/my](https://mrpc.pro/my) (obtained by registering at [https://mrpc.pro/signup](https://mrpc.pro/signup?lang=en&utm_source=github&utm_medium=referral&utm_campaign=sdk_docs_signup&utm_content=csharpmt4_en)). Sent in the `APIKey` header.
 
 2. **`id`**: A terminal session GUID returned by `Connect` / `ConnectEx` (`terminalInstanceGuid`).
 
